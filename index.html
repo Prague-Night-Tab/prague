@@ -2123,7 +2123,7 @@ sec.addEventListener("click",function(){setTimeout(upd,0)},true);
 
 <nav id="pnt-seo-links" aria-label="Prague guides"><style>#pnt-seo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;box-sizing:border-box;width:100%;max-width:720px;margin:0 auto;padding:8px 16px 120px;font-size:12px;line-height:1.9;color:var(--muted,#9aa3b2)}#pnt-seo-links a{color:inherit;text-decoration:underline}</style><a href="/prague-nightlife-guide/">Prague nightlife guide</a><a href="/best-cocktail-bars-prague/">Best cocktail bars in Prague</a><a href="/best-nightclubs-prague/">Best nightclubs in Prague</a><a href="/prague-happy-hours/">Prague happy hours</a><a href="/prague-bars/">Prague bars</a><a href="/prague-clubs/">Prague clubs</a><a href="/prague-late-night-food/">Food open after midnight in Prague</a><a href="/prague-events/">Things to do in Prague</a><a href="/prague-night-out-cost/">Cost of a night out in Prague</a><a href="/prague-drink-prices/">Prague drink prices</a></nav>
 
-<div id="pnt-xmas-snow" aria-hidden="true"></div><div id="pnt-xmas-sleigh" aria-hidden="true"><svg viewBox="0 0 190 60" width="150" height="47" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round">
+<div id="pnt-xmas-sleigh" aria-hidden="true"><svg viewBox="0 0 190 60" width="150" height="47" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round">
 <path d="M44 36L96 40" stroke="#c9a227" stroke-width="1.6"/>
 <path d="M22 44v10M30 44v10M40 44v9M47 43v10" stroke="#6b4429" stroke-width="3"/>
 <path d="M92 52h62q9 0 9-7" stroke="#b9b9b9" stroke-width="3"/><path d="M104 44v8M144 44v8" stroke="#b9b9b9" stroke-width="2.4"/>
@@ -2135,13 +2135,8 @@ sec.addEventListener("click",function(){setTimeout(upd,0)},true);
 <path d="M109.5 14q6-13 15-3q-6-2-15 3z" fill="#d63031"/><rect x="109" y="12.5" width="14" height="3.4" rx="1.7" fill="#fff"/><circle cx="125" cy="9.5" r="2.6" fill="#fff"/>
 <circle cx="114" cy="16" r=".9" fill="#222"/><circle cx="118.5" cy="16" r=".9" fill="#222"/></svg></div>
 <style id="pnt-xmas2-css">
-#pnt-xmas-snow,#pnt-xmas-sleigh{position:fixed;pointer-events:none;display:none}
-html.pnt-xmas #pnt-xmas-snow,html.pnt-xmas #pnt-xmas-sleigh{display:block}
-#pnt-xmas-snow{left:0;right:0;top:0;bottom:0;z-index:38;opacity:.8;filter:drop-shadow(0 0 1.5px rgba(80,110,150,.7));
- background-image:radial-gradient(2.2px 2.2px at 20px 30px,#eef5ff,transparent),radial-gradient(1.6px 1.6px at 90px 80px,#eef5ff,transparent),radial-gradient(2.6px 2.6px at 160px 20px,#eef5ff,transparent),radial-gradient(1.4px 1.4px at 60px 150px,#eef5ff,transparent),radial-gradient(2px 2px at 130px 120px,#eef5ff,transparent);
- background-size:200px 200px;animation:pntSnow 18s linear infinite}
-#pnt-xmas-snow::after{content:"";position:absolute;inset:0;background-image:radial-gradient(3px 3px at 40px 60px,#eef5ff,transparent),radial-gradient(2.4px 2.4px at 140px 140px,#eef5ff,transparent),radial-gradient(3.2px 3.2px at 100px 10px,#eef5ff,transparent);background-size:260px 260px;animation:pntSnow2 11s linear infinite;opacity:.8}
-@keyframes pntSnow{to{background-position:30px 200px}}@keyframes pntSnow2{to{background-position:-40px 260px}}
+#pnt-xmas-sleigh{position:fixed;pointer-events:none;display:none}
+html.pnt-xmas #pnt-xmas-sleigh{display:block}
 /* Santa's sleigh flies across every 45 s */
 #pnt-xmas-sleigh{top:calc(env(safe-area-inset-top,0px) + 74px);left:0;z-index:39;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transform:translateX(-180px);animation:pntFly 45s linear infinite;animation-delay:4s}
 @keyframes pntFly{0%{transform:translate(-180px,0)}6%{transform:translate(18vw,-8px)}12%{transform:translate(40vw,6px)}18%{transform:translate(62vw,-6px)}24%{transform:translate(84vw,4px)}30%,100%{transform:translate(calc(100vw + 180px),0)}}
@@ -2149,6 +2144,6 @@ html.pnt-xmas #pnt-xmas-snow,html.pnt-xmas #pnt-xmas-sleigh{display:block}
 /* Santa hat on the Tonight button */
 html.pnt-xmas #v3-nav [data-tab="tonight"]{position:relative}
 html.pnt-xmas #v3-nav [data-tab="tonight"]::before{content:"";position:absolute;z-index:3;width:58px;height:49px;left:calc(50% - 30px);top:-52px;transform-origin:50% 88%;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2054%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22r%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f2554f%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b3201c%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22w%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffffff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23dfe6ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20d=%22M40%2010C49%203%2060%206%2061%2017%22%20fill=%22none%22%20stroke=%22%23c62828%22%20stroke-width=%229%22%20stroke-linecap=%22round%22/%3E%0A%3Cpath%20d=%22M7%2043C9%2023%2021%209%2039%209C48%209%2054%2015%2056%2025L58%2043Z%22%20fill=%22url%28%23r%29%22/%3E%0A%3Cpath%20d=%22M17%2036C19%2024%2026%2016%2036%2014%22%20fill=%22none%22%20stroke=%22%23ff9a94%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20opacity=%22.6%22/%3E%0A%3Ccircle%20cx=%2261%22%20cy=%2219%22%20r=%226.5%22%20fill=%22url%28%23w%29%22/%3E%0A%3Crect%20x=%222%22%20y=%2238%22%20width=%2260%22%20height=%2213%22%20rx=%226.5%22%20fill=%22url%28%23w%29%22/%3E%0A%3Crect%20x=%222%22%20y=%2238%22%20width=%2260%22%20height=%2213%22%20rx=%226.5%22%20fill=%22none%22%20stroke=%22%23c9d3df%22%20stroke-width=%221%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-16deg);filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35));pointer-events:none}
-@media (prefers-reduced-motion:reduce){#pnt-xmas-snow,#pnt-xmas-snow::after{animation:none}html.pnt-xmas #pnt-xmas-sleigh{display:none}}
+@media (prefers-reduced-motion:reduce){html.pnt-xmas #pnt-xmas-sleigh{display:none}}
 </style>
 <script id="pnt-xmas-js">(function(){try{var d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11||(m===0&&n<=6))document.documentElement.classList.add("pnt-xmas")}catch(e){}})();</script>

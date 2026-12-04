@@ -761,8 +761,7 @@ if(!location.hash){setTimeout(function(){var pb=document.querySelector('#dock bu
 <style id="pnt-simple-css">
 /* Simple mode: each section shows its main block; the rest of the data sits behind a Details button. Remove this block and the script below to go back. */
 .sec.pnt-s:not(.pnt-open) .sec-head>p:not(.eyebrow),.sec.pnt-s:not(.pnt-open) .sec-head .tag,.sec.pnt-s:not(.pnt-open) p.cap,.sec.pnt-s:not(.pnt-open) .note-box,.sec.pnt-s:not(.pnt-open) .pnt-x,.sec.pnt-s:not(.pnt-open) .hero-copy>p.lead{display:none!important}
-#s-weekend .it-why,#s-weekend .it-note,#goNote{display:none!important}
-#s-weekend.pnt-open .it-why,#s-weekend.pnt-open .it-note{display:block!important}
+#goNote{display:none!important}
 .pnt-tog{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;min-height:48px;margin:18px auto 6px;padding:0 18px;border-radius:99px;border:1px dashed var(--line-strong);color:var(--muted);font:600 14px var(--f-body);cursor:pointer;transition:border-color .2s,color .2s}
 .pnt-tog:hover{border-color:var(--amber);color:var(--text)}
 .pnt-tog:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -777,7 +776,7 @@ function T(k){try{return t.apply(null,arguments)}catch(e){return k}}
 /* sections whose extra cards get tucked away (first card stays visible) */
 var DATA=["s-nights","s-overview","s-prices","s-cocktails","s-happy","s-trend","s-projection","s-clubs"];
 /* sections that only lose their descriptions and footnotes */
-var LIGHT=["s-weekend","s-areas","s-food","s-events","s-games","s-action"];
+var LIGHT=["s-areas","s-food","s-events","s-games","s-action"];
 var open={};
 function topCards(sec){var all=sec.querySelectorAll(".card"),out=[];for(var i=0;i<all.length;i++){var c=all[i],p=c.parentElement,nested=false;while(p&&p!==sec){if(p.classList&&p.classList.contains("card")){nested=true;break}p=p.parentElement}if(!nested)out.push(c)}return out}
 function label(b,sec){var o=sec.classList.contains("pnt-open");b.setAttribute("aria-expanded",o);
@@ -1059,10 +1058,8 @@ arrange();
 #itBox .it-act [data-a="share"]:active,#itBox .it-act [data-a="invite"]:active,#itBox .it-act [data-a="ics"]:active{transform:scale(.97)}
 #itBox .it-act [data-a="copy"]{order:1}#itBox [data-a="sty"][data-v="veg"]{margin-right:8px}
 /* Suggest a plan: the main call to action on the Plan page. Remove these rules to go back. */
-html #itBox .it-sugs.big{border:2px solid var(--amber)!important;border-radius:22px!important;padding:16px 14px 14px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 14%,var(--surface,#fff)),color-mix(in srgb,var(--amber) 4%,var(--surface,#fff)))!important;box-shadow:0 6px 22px color-mix(in srgb,var(--amber) 26%,transparent)!important;margin-top:22px!important}
 html.v3 #itBox .it-sugs.big .it-sh{font:800 22px/1.15 var(--f-display,inherit)!important;display:block!important;font-family:var(--f-display,inherit)!important;font-size:22px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:0!important;text-transform:none!important;color:var(--amber-tx,var(--amber))!important;margin:0 0 4px!important}
 html #itBox .chips:has(>[data-a="sty"]){flex-wrap:wrap!important;overflow:visible!important;row-gap:6px}
-html #itBox .it-sugs.big .it-ss{font-size:14px!important;color:var(--text,inherit)!important;opacity:.85;margin:0 0 12px!important}
 </style>
 <style id="pnt-polish-css">
 /* Plan page polish: lighter, calmer, easier. Remove this block to go back. */

@@ -2363,7 +2363,6 @@ setInterval(run,900);run()})();
 <style id="pnt-morecircles-css">
 html.v3 .pp-evrow>button.pp-xh{display:none!important}
 html.v3 .pp-evrow>button.pp-more .e{font:300 36px/1 var(--f-body,inherit)!important;color:var(--amber-tx,var(--amber))}
-html.v3 .pp-evrow>button.pp-more[aria-pressed=true] .e{transform:rotate(45deg)}
 html.v3 .pp-evrow>button.pp-more .e{transition:transform .3s}
 </style>
 <script id="pnt-morecircles-js">
@@ -2376,7 +2375,7 @@ function run(){try{[].forEach.call(document.querySelectorAll("#s-events .pp-evro
  var extra=bs.slice(5),ab=extra.filter(function(b){return b.getAttribute("aria-pressed")==="true"})[0],ak=ab?(ab.dataset.c||ab.dataset.k):"";if(ak&&ak!==last[sec])open[sec]=true;last[sec]=ak;var o=!!open[sec];
  if(!mb){mb=document.createElement("button");mb.type="button";mb.className="pp-cc pp-more";mb.innerHTML='<span class="ic"><span class="e">+</span></span><span class="lb"></span>'}
  if(mb.parentElement!==row||mb.nextElementSibling!==bs[5])row.insertBefore(mb,bs[5]);
- var L=lab();var lb=mb.querySelector(".lb");if(lb.textContent!==L)lb.textContent=L;mb.setAttribute("aria-label",L);mb.setAttribute("aria-pressed",o||ak?"true":"false");mb.setAttribute("aria-expanded",o?"true":"false");
+ var L=lab();var lb=mb.querySelector(".lb");if(lb.textContent!==L)lb.textContent=L;mb.setAttribute("aria-label",L);mb.setAttribute("aria-pressed",o||ak?"true":"false");var ee=mb.querySelector(".e"),sg=o?"\u2212":"+";if(ee.textContent!==sg)ee.textContent=sg;mb.setAttribute("aria-expanded",o?"true":"false");
  bs.forEach(function(b,i){b.classList.toggle("pp-xh",i>=5&&!o)})})}catch(e){}}
 document.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("button.pp-more");if(!m)return;e.stopPropagation();e.preventDefault();var sec=m.closest("section").id;open[sec]=!open[sec];run()},true);
 var tm=null;function later(){clearTimeout(tm);tm=setTimeout(run,80)}

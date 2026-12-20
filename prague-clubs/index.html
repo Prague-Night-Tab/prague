@@ -170,14 +170,14 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
 #sc text{fill:var(--muted);font-size:10px}
 #sc .tt{fill:var(--text);font-weight:700;font-size:10px}
 .hint{color:var(--muted);font-size:13px;margin:6px 0 0}
-#map{position:relative;height:min(112vw,440px);border-radius:16px;overflow:hidden;background:#0f1420;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border:1px solid var(--line)}
+#map{position:relative;height:min(130vw,520px);border-radius:16px;overflow:hidden;background:#0f1420;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border:1px solid var(--line)}
 #map.drag{cursor:grabbing}
 #map[hidden]{display:none}
 #map .lay{position:absolute;left:0;top:0;width:100%;height:100%}
 #map .lay img{position:absolute;width:256px;height:256px;max-width:none;filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.55);pointer-events:none;-webkit-user-drag:none}
 #map .mk{position:absolute;border-radius:50%;opacity:.78;border:1.5px solid var(--bg);transform:translate(-50%,-50%);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 #map .mk:hover,#map .mk:focus{opacity:1;outline:none;border-color:var(--text)}
-#map .mlab{position:absolute;transform:translate(-50%,0);font-size:11px;color:var(--text);white-space:nowrap;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
+#map .mlab{position:absolute;transform:translate(-50%,0);font-size:10.5px;line-height:1.2;text-align:center;color:var(--text);white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 6px #000;pointer-events:none}#map .mlab b{display:block;font-size:11px}#map .mlab span{display:block;color:var(--amber);font-size:10px}#map .mlab i{display:block;font-style:normal;color:var(--muted)}
 #map .zb{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:3}
 #map .zb button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(19,24,36,.92);color:var(--text);font-size:22px;line-height:1;cursor:pointer}
 #map .zb button:active{background:var(--amber);color:var(--ink)}
@@ -231,15 +231,12 @@ footer{margin-top:44px;color:var(--muted);font-size:13px}
 </section>
 
 <section id="scatter" class="reveal">
-  <h2>Does paying more get you a better club?</h2>
-  <p class="sub" id="sSub">Each bubble is a club. Higher means a better Google rating, further right means a higher entry price, bigger means more reviews.</p>
+  <h2>Where are the clubs, and what do they cost?</h2>
+  <p class="sub">Each bubble is a club. Bigger means more reviews, the colour is the genre, and the entry price and rating sit under it. Tap a bubble for details.</p>
   <div class="card">
-    <div class="chips vchips" id="vChips" role="group" aria-label="View"><button class="chip" data-v="chart" aria-pressed="true">Price and rating</button><button class="chip" data-v="map" aria-pressed="false">Map</button></div>
     <div class="dots" id="sLeg"></div>
-    <svg id="sc" viewBox="0 0 360 300" role="img" aria-label="Entry price against Google rating"></svg>
-    <div id="map" hidden role="region" aria-label="Map of Prague clubs"><div class="lay" id="mt"></div><div class="lay" id="mm"></div><div class="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div class="att">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div></div>
-    <div class="callout" id="sCall"></div>
-    <p class="note" id="sNote"></p>
+    <div id="map" role="region" aria-label="Map of Prague clubs"><div class="lay" id="mt"></div><div class="lay" id="mm"></div><div class="zb"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div class="att">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div></div>
+<p class="note">All 25 clubs are shown. Under each bubble: entry price and Google rating. Labels that would overlap appear as you zoom in. Drag to move, pinch or use + and − to zoom.</p>
   </div>
 </section>
 
@@ -387,41 +384,16 @@ $("#gChips").addEventListener("click",function(e){var b=e.target.closest("[data-
 $("#sChips").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;ssel=b.dataset.s;drawEntry();$("#entry").classList.add("in")});
 drawEntry();
 
-/* ---------- scatter ---------- */
-(function(){
- var svg=$("#sc"),P=DATA.filter(function(c){return c.cv&&c.r}),L=36,R=346,T=10,B=262,XM=600,Y0=3.4,Y1=4.9;
- var X=function(v){return L+v/XM*(R-L)},Y=function(v){return B-(v-Y0)/(Y1-Y0)*(B-T)};
- var s='';
- [3.5,4,4.5].forEach(function(v){s+='<line class="gl" x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(L-6)+'" y="'+(Y(v)+3)+'" text-anchor="end" style="font-size:10px">'+v.toFixed(1)+'</text>'});
- [0,200,400,600].forEach(function(v){s+='<line class="gl" x1="'+X(v)+'" x2="'+X(v)+'" y1="'+T+'" y2="'+B+'" style="opacity:.5"/><text class="ax" x="'+X(v)+'" y="'+(B+16)+'" text-anchor="middle" style="font-size:10px">'+v+'</text>'});
- s+='<text x="'+((L+R)/2)+'" y="294" text-anchor="middle">Entry price, midpoint of the range (Kč)</text>';
- s+='<text x="10" y="'+((T+B)/2)+'" text-anchor="middle" transform="rotate(-90 10 '+((T+B)/2)+')">Google rating</text>';
- P.slice().sort(function(a,b){return b.rv-a.rv}).forEach(function(c){
-  var m=(c.cv[0]+c.cv[1])/2,r=4+13*Math.sqrt(c.rv/56635);
-  s+='<circle tabindex="0" data-tip="1" data-name="'+esc(c.n)+'" cx="'+X(m)+'" cy="'+Y(c.r)+'" r="'+r.toFixed(1)+'" fill="'+c.col+'"/>'});
- svg.innerHTML=s;
- function tp(e){var c=e.target.closest("circle");if(!c)return;var d=P.filter(function(x){return x.n===c.dataset.name})[0],r=c.getBoundingClientRect();showTip("<b>"+esc(d.n)+"</b><br>★ "+d.r+" · "+fm(d.rv)+" reviews<br>Entry: "+entryTxt(d),r.left+r.width/2,r.top)}
- svg.addEventListener("click",tp);svg.addEventListener("focusin",tp);
- svg.addEventListener("mousemove",function(e){var c=e.target.closest("circle");if(!c){return}var d=P.filter(function(x){return x.n===c.dataset.name})[0];showTip("<b>"+esc(d.n)+"</b><br>★ "+d.r+" · "+fm(d.rv)+" reviews<br>Entry: "+entryTxt(d),e.clientX,e.clientY)});
- svg.addEventListener("mouseleave",hideTip);
- var top=P.filter(function(c){return c.r>=4.7}).sort(function(a,b){return a.cv[1]-b.cv[1]});
- $("#sCall").innerHTML="Rated <b>4.7 or higher</b>: "+top.map(function(c){return esc(c.n)+" ("+entryTxt(c).replace(/^Free/,"free")+")"}).join(", ")+". The best-rated clubs span the whole price range, so a higher entry price does not mean a better rating.";
- var np=DATA.length-P.length;
- $("#sNote").textContent=np+" clubs with no listed entry price are not plotted.";
-})();
-
-
 /* ---------- map view ---------- */
 (function(){
- var svg=$("#sc"),map=$("#map"),mt=$("#mt"),mm=$("#mm"),call=$("#sCall"),note=$("#sNote"),sub=$("#sSub");
- var chartSub=sub.textContent,chartNote=note.textContent,view="chart";
+ var map=$("#map"),mt=$("#mt"),mm=$("#mm");
  var P=DATA.filter(function(c){return c.ll}).sort(function(a,b){return b.rv-a.rv});
  var Z0=12,Z1=18,st={z:14,lat:50.083,lon:14.425},W=0,H=0,inited=false;
  function wp(lat,lon,z){var n=256*Math.pow(2,z),sn=Math.sin(lat*Math.PI/180);return[(lon+180)/360*n,(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*n]}
  function inv(x,y,z){var n=256*Math.pow(2,z),lon=x/n*360-180,m=Math.PI-2*Math.PI*y/n,lat=180/Math.PI*Math.atan(.5*(Math.exp(m)-Math.exp(-m)));return[lat,lon]}
  function fit(){
   var la=P.map(function(c){return c.ll[0]}).sort(),lo=P.map(function(c){return c.ll[1]}).sort(),m=P.length>>1;
-  st.lat=la[m];st.lon=lo[m];st.z=W>=640?14:13;
+  st.lat=la[m];st.lon=lo[m];st.z=14;
  }
  function radius(c){return 4+11*Math.sqrt(c.rv/56635)}
  function render(){
@@ -431,8 +403,16 @@ drawEntry();
    for(var tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++){var wx=((tx%n)+n)%n;
     t+='<img alt="" draggable="false" decoding="async" referrerpolicy="origin" onerror="this.style.display=\'none\'" src="https://tile.openstreetmap.org/'+z+'/'+wx+'/'+ty+'.png" style="left:'+Math.round(tx*256-ox)+'px;top:'+Math.round(ty*256-oy)+'px">'}}
   mt.innerHTML=t;
-  mm.innerHTML=P.map(function(d,i){var p=wp(d.ll[0],d.ll[1],z),r=radius(d),x=p[0]-ox,y=p[1]-oy;
-   return'<div class="mk" tabindex="0" data-tip="1" data-i="'+i+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+(r*2)+'px;height:'+(r*2)+'px;background:'+d.col+'"></div>'+(z>=16?'<div class="mlab" style="left:'+x.toFixed(1)+'px;top:'+(y+r+2).toFixed(1)+'px">'+esc(d.n)+'</div>':'')}).join("");
+  var placed=[],html="",MB=P.map(function(d){var p=wp(d.ll[0],d.ll[1],z),r=radius(d);return[p[0]-ox-r,p[1]-oy-r,p[0]-ox+r,p[1]-oy+r]});
+  P.forEach(function(d,i){var p=wp(d.ll[0],d.ll[1],z),r=radius(d),x=p[0]-ox,y=p[1]-oy;
+   html+='<div class="mk" tabindex="0" data-tip="1" data-i="'+i+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+(r*2)+'px;height:'+(r*2)+'px;background:'+d.col+'"></div>';
+   if(x<-20||x>W+20||y<-20||y>H+20)return;
+   var pt=d.cv?(d.cv[1]===0?"Free":(d.cv[0]===d.cv[1]?d.cv[0]:d.cv[0]+"–"+d.cv[1])+" Kč"):"no price";
+   var nm=z>=16?d.n:"",tw=Math.max(pt.length,nm.length)*6.2+6,th=nm?38:26,bx=[x-tw/2,y+r+1,x+tw/2,y+r+1+th];
+   var ov=function(q){return bx[0]<q[2]&&bx[2]>q[0]&&bx[1]<q[3]&&bx[3]>q[1]},hit=placed.some(ov);
+   if(hit)return;placed.push(bx);
+   html+='<div class="mlab" style="left:'+x.toFixed(1)+'px;top:'+(y+r+1).toFixed(1)+'px">'+(nm?'<i>'+esc(nm)+'</i>':'')+'<b>'+pt+'</b><span>★ '+d.r.toFixed(1)+'</span></div>'});
+  mm.innerHTML=html;
   mt.style.transform=mm.style.transform="";
  }
  function tipFor(d,x,y){showTip("<b>"+esc(d.n)+"</b><br>★ "+d.r.toFixed(1)+" · "+fm(d.rv)+" reviews<br>Entry: "+entryTxt(d),x,y)}
@@ -456,13 +436,9 @@ drawEntry();
  map.addEventListener("dblclick",function(e){if(!e.target.closest(".zb"))zoom(1)});
  map.addEventListener("wheel",function(e){e.preventDefault();var t=Date.now();if(t-last<250)return;last=t;zoom(e.deltaY<0?1:-1)},{passive:false});
  map.addEventListener("keydown",function(e){var m=e.target.closest(".mk");if(m&&(e.key==="Enter"||e.key===" ")){var d=P[+m.dataset.i],r=m.getBoundingClientRect();tipFor(d,r.left+r.width/2,r.top);e.preventDefault()}});
- addEventListener("resize",function(){if(view==="map")render()});
- $("#vChips").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;view=b.dataset.v;
-  $("#vChips").querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});hideTip();
-  var m=view==="map";svg.style.display=m?"none":"";map.hidden=!m;call.style.display=m?"none":"";
-  sub.textContent=m?"Each bubble is a club on the map. Bigger means more reviews, and the colour is the genre. Tap a bubble for its rating and entry price.":chartSub;
-  note.textContent=m?"All "+P.length+" clubs are shown, including those with no listed entry price. Drag to move, pinch or use + and − to zoom.":chartNote;
-  if(m){if(!inited){W=map.clientWidth;H=map.clientHeight;fit();inited=true}render()}});
+ addEventListener("resize",render);
+ W=map.clientWidth;H=map.clientHeight;fit();inited=true;render();
+ if("IntersectionObserver" in window){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting&&map.clientWidth!==W){render()}},{threshold:.1});o2.observe(map)}
  window.__map={st:st,render:render};
 })();
 

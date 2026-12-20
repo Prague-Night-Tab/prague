@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How much does a night out in Prague cost? | Prague Night Tab</title>
+<meta name="description" content="A pint costs 40 Kč on a Žižkov corner and 160 Kč on Old Town Square. See what a night out in Prague costs, with beer price charts, Numbeo prices and a calculator you can change.">
+<meta name="theme-color" content="#0b0e14">
+<style>
+:root{--bg:#0b0e14;--card:#131824;--card2:#182032;--line:#242d40;--text:#f4f1ea;--muted:#9aa3b5;--amber:#eaa63a;--amber-d:#b97d14;--teal:#4fd1c5;--red:#ff7a6b;--ink:#1a1204}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.wrap{max-width:860px;margin:0 auto}
+a{color:var(--amber)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 22px}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(22px,5.6vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--muted);font-size:18px;margin:0 0 20px}
+.cta{display:inline-block;background:var(--amber);color:var(--ink);font-weight:800;text-decoration:none;border-radius:14px;padding:14px 20px}
+section{margin:44px 0 0}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px}
+.hero{display:grid;gap:14px;margin-top:22px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px}
+.stat b{display:block;font-size:clamp(34px,10vw,52px);line-height:1;color:var(--amber);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.35}
+.stat.wide{grid-column:1/-1}
+/* dumbbell */
+.db{position:relative;height:82px;margin:6px 4px 0}
+.db .rail{position:absolute;left:0;right:0;top:30px;height:6px;border-radius:6px;background:var(--line)}
+.db .seg{position:absolute;top:30px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--amber));transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .db .seg{transform:scaleX(1)}
+.db .dot{position:absolute;top:23px;width:20px;height:20px;border-radius:50%;margin-left:-10px;border:3px solid var(--bg)}
+.db .lab{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;height:100%}
+.db .lab b{display:block;font-size:20px;line-height:24px;color:var(--text)}
+.db .lab span{position:absolute;top:52px;left:50%;transform:translateX(-50%)}
+.db .rail,.db .seg{top:34px}.db .dot{top:27px}
+/* bars */
+.bars{display:grid;gap:11px}
+.brow{display:grid;grid-template-columns:minmax(96px,34%) 1fr auto;gap:10px;align-items:center;font-size:14.5px}
+.brow .t{background:var(--card2);border-radius:8px;height:22px;overflow:hidden}
+.brow .f{height:100%;background:var(--amber);border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.in .brow .f{width:var(--w)}
+.brow .v{font-variant-numeric:tabular-nums;font-weight:700;min-width:64px;text-align:right}
+.brow.hl .f{background:var(--teal)}
+.gh{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#nbBars{margin-bottom:20px}
+/* range */
+.rng{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(92px,28%) 1fr;gap:10px;align-items:center;font-size:14.5px}
+.rrow .tr{position:relative;height:26px}
+.rrow .tr::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--line);border-radius:4px}
+.rrow .fl{position:absolute;top:6px;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--amber-d),var(--amber));left:var(--l);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.in .rrow .fl{width:var(--w)}
+.rrow .av{position:absolute;top:3px;width:4px;height:20px;border-radius:3px;background:var(--text);margin-left:-2px;left:var(--a)}
+.rrow .nums{grid-column:2;display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:-6px;font-variant-numeric:tabular-nums}
+.rrow .nums b{color:var(--text)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin:6px 0 0 calc(28% + 10px)}
+/* svg charts */
+svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--line);stroke-width:1}
+.ax{fill:var(--muted);font-size:11px}
+.bar{fill:var(--amber);cursor:pointer;transition:fill .15s}
+.bar:hover,.bar:focus{fill:#ffc35a;outline:none}
+.vl{fill:var(--text);font-size:14px;font-weight:700;text-anchor:middle}
+.line{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.area{fill:url(#ag);opacity:.9}
+.cur{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:0}
+.pt{fill:var(--teal);stroke:var(--bg);stroke-width:3;opacity:0}
+.hov .cur,.hov .pt{opacity:1}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#000;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.3;opacity:0;transition:opacity .12s;max-width:220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0}
+.callout{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--card2);font-size:15px}
+.callout b{color:var(--amber)}
+/* calculator */
+.calc{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card2)}
+.crow .n{font-weight:700}
+.crow .p{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.step button:active{background:var(--amber);color:var(--ink)}
+.step output{min-width:26px;text-align:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.other input{width:110px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 10px;font:inherit;font-size:16px;text-align:right}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px;padding:14px 4px 4px}
+.total b{font-size:clamp(34px,10vw,48px);color:var(--amber);font-variant-numeric:tabular-nums;line-height:1}
+.stack{display:flex;height:22px;border-radius:12px;overflow:hidden;background:var(--card2);margin:8px 0 6px}
+.stack i{display:block;height:100%;min-width:0;transition:width .35s}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.proj div{background:var(--card2);border-radius:14px;padding:10px;text-align:center}
+.proj b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.proj span{font-size:12px;color:var(--muted)}
+details{margin-top:12px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--text)}
+.src{font-size:14px;color:var(--muted)}
+.src li{margin:0 0 8px}
+footer{margin-top:44px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="nav" aria-label="Prague Night Tab pages" id="nav"></nav>
+
+<header>
+  <h1>How much does a night out in Prague cost?</h1>
+  <p class="lede">From the first pint to the club cover, in Czech crowns. Charts, real price data and a calculator you can change.</p>
+  <a class="cta" href="https://nighttab.cz/">Open the live Prague Night Tab app</a>
+</header>
+
+<div class="hero reveal" id="hero">
+  <div class="card">
+    <h2>Same pint, different street</h2>
+    <p class="sub">A half litre of beer, in the Night Tab price data.</p>
+    <div class="db" aria-label="A half litre of beer costs 40 Kč on a Žižkov corner and 160 Kč on an Old Town Square terrace">
+      <div class="rail"></div>
+      <div class="seg" style="left:0;width:100%"></div>
+      <div class="dot" style="left:0;background:var(--teal)"></div>
+      <div class="dot" style="left:100%;background:var(--amber)"></div>
+      <div class="lab" style="left:11%"><b>40 Kč</b><span>Žižkov corner</span></div>
+      <div class="lab" style="left:86%"><b>160 Kč</b><span>Old Town Square</span></div>
+    </div>
+    <div class="callout"><b>4×</b> the price for the same half litre.</div>
+  </div>
+  <div class="big">
+    <div class="stat"><b data-n="40" data-pre="+" data-suf="%">+40%</b><span>Prague restaurant pint, 2021 to 2024 (52 to 73 Kč)</span></div>
+    <div class="stat"><b data-n="48" data-pre="−" data-suf="%">−48%</b><span>A cocktail at happy hour: about 135 Kč against 260 Kč</span></div>
+    <div class="stat wide"><b>270–1,000 Kč</b><span>One modelled night, from a local pub to a nightclub</span></div>
+  </div>
+</div>
+
+<section id="calc" class="reveal">
+  <h2>Build your night</h2>
+  <p class="sub">Add drinks and see the total. Prices come from the ranges in the app.</p>
+  <div class="card">
+    <div class="chips" role="group" aria-label="Venue price level">
+      <button class="chip" data-tier="lo" aria-pressed="false">Cheap spots</button>
+      <button class="chip" data-tier="av" aria-pressed="true">Average</button>
+      <button class="chip" data-tier="hi" aria-pressed="false">Pricey spots</button>
+    </div>
+    <div class="calc" id="calcRows"></div>
+    <div class="crow other"><label class="n" for="oth">Other<span class="p">Cover, food, taxi</span></label><span><input id="oth" type="number" inputmode="numeric" min="0" max="99999" step="10" value="0"> Kč</span></div>
+    <div class="total"><span>Your night</span><b id="tot">0 Kč</b></div>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+    <div class="leg" id="leg"></div>
+    <div class="proj">
+      <div><b id="p1">0</b><span>2 nights a week, per month</span></div>
+      <div><b id="p2">0</b><span>per year</span></div>
+      <div><b id="p3">0</b><span>per night, per drink</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pintchart" class="reveal">
+  <h2>The price of a pint is up 40%</h2>
+  <p class="sub">Average price of a pint of draught 12° beer in Prague restaurants, from till data.</p>
+  <div class="card">
+    <svg id="svgPint" viewBox="0 0 360 230" role="img" aria-label="Bar chart: average Prague restaurant pint 52 Kč in 2021, about 59 Kč in 2022, 64.3 Kč in July 2023 and about 73 Kč in 2024"></svg>
+    <div class="callout">From <b>52 Kč</b> to <b>73 Kč</b> in three years is <b>+21 Kč</b> a pint, or <b>+40%</b>.</div>
+    <p class="note">Source: Dotykačka till data, reported by Expats.cz. 2022 and 2024 are rounded averages in that report.</p>
+  </div>
+</section>
+
+<section id="idx" class="reveal">
+  <h2>Beer prices across all of Czechia</h2>
+  <p class="sub">Eurostat's beer price index, 2025 = 100. Drag across the chart to read any month.</p>
+  <div class="card">
+    <div class="chips" role="group" aria-label="Show from year">
+      <button class="chip" data-from="2019" aria-pressed="true">Since 2019</button>
+      <button class="chip" data-from="2022" aria-pressed="false">Since 2022</button>
+    </div>
+    <svg id="svgIdx" viewBox="0 0 360 230" role="img" aria-label="Line chart of the Czech beer price index from 2019 to August 2026"></svg>
+    <div class="callout" id="idxCall"></div>
+    <p class="note">Source: Eurostat HICP, beer, Czechia (via FRED, series CP0213CZM086NEST). This index tracks beer prices consumers pay overall, so it moves less than a pub pint.</p>
+  </div>
+</section>
+
+<section id="numbeo" class="reveal">
+  <h2>What Numbeo says Prague costs</h2>
+  <p class="sub">Crowd-sourced prices for eating and drinking out, in Czech crowns.</p>
+  <div class="card">
+    <h3 class="gh">Drinks</h3><div class="bars" id="nbBars"></div><h3 class="gh">Food</h3><div class="bars" id="nbBars2"></div>
+    <div class="callout">Numbeo puts a pint at <b>69 Kč</b>. The Night Tab average for a beer is <b>67.5 Kč</b>, so the two sources agree.</div>
+    <p class="note">Source: Numbeo, Prague basket analysis, read on 20 December 2026. Numbeo shows no date on that page and its figures change as people submit prices.</p>
+  </div>
+</section>
+
+<section id="drinks" class="reveal">
+  <h2>What each drink costs</h2>
+  <p class="sub">The bar shows the price range across Prague venues. The white mark is the average.</p>
+  <div class="card">
+    <div class="rng" id="rng"></div>
+    <p class="note">Source: Prague Night Tab venue price data.</p>
+  </div>
+</section>
+
+<section id="happy" class="reveal">
+  <h2>Happy hour is the cheapest upgrade</h2>
+  <p class="sub">A cocktail at happy hour against a craft cocktail bar.</p>
+  <div class="card">
+    <div class="db" aria-label="A cocktail costs about 135 Kč at happy hour and 260 Kč at a craft bar">
+      <div class="rail"></div>
+      <div class="seg" style="left:0;width:100%"></div>
+      <div class="dot" style="left:0;background:var(--teal)"></div>
+      <div class="dot" style="left:100%;background:var(--amber)"></div>
+      <div class="lab" style="left:11%"><b>≈135 Kč</b><span>Happy hour</span></div>
+      <div class="lab" style="left:86%"><b>≈260 Kč</b><span>Craft bar</span></div>
+    </div>
+    <div class="callout"><b>−48%</b> if you are there before the happy hour ends.</div>
+    <p class="note">Source: Prague Night Tab venue price data.</p>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="src">
+    <li><a href="https://www.expats.cz/czech-news/article/price-of-draft-beer-at-prague-restaurants-hops-up">Expats.cz: draft beer prices in Prague restaurants</a>, citing Dotykačka till data (52 Kč in 2021, about 59 Kč in 2022, 64.3 Kč in July 2023, about 73 Kč in 2024).</li>
+    <li><a href="https://www.numbeo.com/cost-of-living/city-basket-analysis/in/Prague">Numbeo: Prague basket analysis</a>, read 20 December 2026.</li>
+    <li><a href="https://fred.stlouisfed.org/series/CP0213CZM086NEST">FRED: Harmonized Index of Consumer Prices, beer, Czechia</a> (Eurostat), index 2025 = 100, data to August 2026.</li>
+    <li>Prague Night Tab venue price data, the app's own listings.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><a href="https://nighttab.cz/">Open the live Prague Night Tab app</a></p>
+  <p>© 2026 Ivan Tommasini. Prague Night Tab. All rights reserved. Prices are in Czech crowns (Kč) and can change. Check with the venue before you go.</p>
+</footer>
+</div>
+<div class="tip" id="tip" role="presentation"></div>
+
+<script>
+(function(){
+"use strict";
+var NAV=[["Prague Night Tab","https://nighttab.cz/"],["Happy hours","https://nighttab.cz/"],["Nightlife guide","https://nighttab.cz/"],["Best cocktail bars","https://nighttab.cz/"],["Best nightclubs","https://nighttab.cz/"],["Bars","https://nighttab.cz/"],["Clubs","https://nighttab.cz/"],["Late-night food","https://nighttab.cz/"],["Events","https://nighttab.cz/"],["Night out cost","#"],["Drink prices","#drinks"]];
+document.getElementById("nav").innerHTML=NAV.map(function(n){return'<a href="'+n[1]+'">'+n[0]+'</a>'}).join("");
+var $=function(s,r){return(r||document).querySelector(s)};
+var fmt=function(n){return Math.round(n).toLocaleString("en-US").replace(/,/g," ")+" Kč"};
+var fmtn=function(n){return Math.round(n).toLocaleString("en-US").replace(/,/g," ")};
+var tip=$("#tip");
+function showTip(h,x,y){tip.innerHTML=h;tip.style.opacity=1;var w=tip.offsetWidth,l=Math.min(innerWidth-w-8,Math.max(8,x-w/2));tip.style.left=l+"px";tip.style.top=Math.max(8,y-tip.offsetHeight-14)+"px"}
+function hideTip(){tip.style.opacity=0}
+
+/* ---------- reveal + count-up ---------- */
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);e.target.querySelectorAll("[data-n]").forEach(count)}})},{threshold:.25}):null;
+document.querySelectorAll(".reveal").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
+function count(el){if(reduce)return;var to=+el.dataset.n,pre=el.dataset.pre||"",suf=el.dataset.suf||"",t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+
+/* ---------- calculator ---------- */
+var D=[["Beer (0.5 l)",45,67.5,90,2,"#eaa63a"],["Wine (glass)",75,112.5,150,0,"#c2527a"],["Aperol Spritz",120,157.5,195,0,"#ff7a6b"],["Premium cocktail",180,250,300,1,"#4fd1c5"],["Luxury cocktail",300,375,450,0,"#8e7cf0"]];
+var tier="av",cnt=D.map(function(d){return d[4]}),oth=0;
+var rows=$("#calcRows");
+rows.innerHTML=D.map(function(d,i){return'<div class="crow"><div class="n">'+d[0]+'<span class="p" id="pp'+i+'"></span></div><div class="step"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Fewer '+d[0]+'">−</button><output id="c'+i+'" aria-live="polite">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="More '+d[0]+'">+</button></div></div>'}).join("");
+function pr(d){return tier==="lo"?d[1]:tier==="hi"?d[3]:d[2]}
+function calc(){var tot=oth,dr=0,parts=[];D.forEach(function(d,i){var s=pr(d)*cnt[i];tot+=s;dr+=cnt[i];$("#c"+i).textContent=cnt[i];$("#pp"+i).textContent=fmt(pr(d))+" each";parts.push([d[0],s,d[5]])});
+ if(oth>0)parts.push(["Other",oth,"#9aa3b5"]);
+ $("#tot").textContent=fmt(tot);
+ $("#stack").innerHTML=tot?parts.filter(function(p){return p[1]>0}).map(function(p){return'<i style="width:'+(p[1]/tot*100)+'%;background:'+p[2]+'"></i>'}).join(""):"";
+ $("#leg").innerHTML=parts.filter(function(p){return p[1]>0}).map(function(p){return'<span style="--c:'+p[2]+'">'+p[0]+" "+fmt(p[1])+'</span>'}).join("");
+ var yr=tot*2*52;$("#p1").textContent=fmt(yr/12);$("#p2").textContent=fmt(yr);$("#p3").textContent=dr?fmt((tot-oth)/dr):"–"}
+rows.addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(!b)return;var i=+b.dataset.i;cnt[i]=Math.max(0,Math.min(20,cnt[i]+ +b.dataset.d));calc()});
+document.querySelectorAll("[data-tier]").forEach(function(b){b.onclick=function(){tier=b.dataset.tier;document.querySelectorAll("[data-tier]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});calc()}});
+$("#oth").addEventListener("input",function(){oth=Math.max(0,Math.min(99999,+this.value||0));calc()});
+calc();
+
+/* ---------- pint bar chart ---------- */
+(function(){var d=[["2021",52,"52 Kč"],["2022",59,"about 59 Kč"],["Jul 2023",64.3,"64.3 Kč"],["2024",73,"about 73 Kč"]],W=360,H=230,l=34,r=10,t=26,b=34,mx=80,h=H-t-b,bw=48,g=(W-l-r-bw*4)/3,s="";
+for(var k=0;k<=4;k++){var v=k*20,y=t+h-v/mx*h;s+='<line class="gl" x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(l-6)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
+d.forEach(function(x,i){var bx=l+i*(bw+g),bh=x[1]/mx*h,y=t+h-bh;s+='<rect class="bar" tabindex="0" data-i="'+i+'" x="'+bx+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="8" aria-label="'+x[0]+': '+x[2]+'"><animate attributeName="height" from="0" to="'+bh+'" dur="'+(reduce?0:.9)+'s" fill="freeze"/><animate attributeName="y" from="'+(t+h)+'" to="'+y+'" dur="'+(reduce?0:.9)+'s" fill="freeze"/></rect><text class="vl" x="'+(bx+bw/2)+'" y="'+(y-7)+'">'+x[1]+'</text><text class="ax" x="'+(bx+bw/2)+'" y="'+(H-12)+'" text-anchor="middle">'+x[0]+'</text>'});
+var sv=$("#svgPint");sv.innerHTML=s;
+sv.addEventListener("pointermove",function(e){var r=e.target.closest(".bar");if(!r){hideTip();return}var x=d[+r.dataset.i];showTip("<b>"+x[0]+"</b><br>"+x[2]+" for a pint",e.clientX,e.clientY)});
+sv.addEventListener("pointerleave",hideTip);sv.addEventListener("pointerdown",function(e){var r=e.target.closest(".bar");if(r){var x=d[+r.dataset.i];showTip("<b>"+x[0]+"</b><br>"+x[2]+" for a pint",e.clientX,e.clientY);setTimeout(hideTip,2200)}})})();
+
+/* ---------- index line chart ---------- */
+(function(){var raw="76.63 75.83 76.74 73.99 76.86 74.13 75.20 74.68 75.14 77.01 77.89 77.76 80.64 77.52 79.52 76.92 79.49 77.99 78.76 77.49 79.05 80.21 80.05 78.77 83.52 84.70 82.99 83.46 82.82 83.89 83.79 82.32 82.12 82.16 82.96 83.03 86.85 86.65 86.16 85.13 86.11 87.97 86.43 86.47 86.95 88.35 89.96 88.74 96.68 97.66 94.89 94.75 95.21 96.58 95.45 95.82 95.57 95.02 97.14 94.26 100.51 100.35 99.50 100.92 101.19 100.22 100.14 100.01 100.43 99.28 100.03 98.85 102.39 101.07 100.82 99.20 100.19 100.52 99.30 98.25 99.79 100.35 100.08 98.06 105.75 102.08 101.64 101.94 101.21 101.88 101.85 100.65".split(" ").map(Number);
+var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var all=raw.map(function(v,i){return{v:v,y:2019+Math.floor(i/12),m:i%12}});
+var W=360,H=230,l=34,r=10,t=14,b=26,svg=$("#svgIdx"),pts,from=2019;
+function avg(y){var a=all.filter(function(p){return p.y===y});return a.reduce(function(s,p){return s+p.v},0)/a.length}
+function draw(){pts=all.filter(function(p){return p.y>=from});var lo=Math.floor(Math.min.apply(0,pts.map(function(p){return p.v}))/10)*10,hi=Math.ceil(Math.max.apply(0,pts.map(function(p){return p.v}))/10)*10,w=W-l-r,h=H-t-b;
+ function X(i){return l+i/(pts.length-1)*w}function Y(v){return t+h-(v-lo)/(hi-lo)*h}
+ var s='<defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fd1c5" stop-opacity=".35"/><stop offset="1" stop-color="#4fd1c5" stop-opacity="0"/></linearGradient></defs>';
+ for(var v=lo;v<=hi;v+=10)s+='<line class="gl" x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+ var yrs={};pts.forEach(function(p,i){if(p.m===0&&!yrs[p.y]){yrs[p.y]=1;s+='<text class="ax" x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+p.y+'</text>'}});
+ var d=pts.map(function(p,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.v).toFixed(1)}).join(" ");
+ s+='<path class="area" d="'+d+' L'+X(pts.length-1)+" "+(t+h)+" L"+l+" "+(t+h)+' Z"/><path class="line" d="'+d+'"/><line class="cur" id="cl" y1="'+t+'" y2="'+(t+h)+'" x1="-9" x2="-9"/><circle class="pt" id="cp" r="6" cx="-9" cy="-9"/>';
+ svg.innerHTML=s;
+ var a=avg(from),z=avg(2025);$("#idxCall").innerHTML="From the "+from+" average to the 2025 average the index rose <b>+"+((z/a-1)*100).toFixed(1)+"%</b> ("+a.toFixed(1)+" to "+z.toFixed(1)+"). Tap or drag the chart for a month.";
+ function at(e){var bb=svg.getBoundingClientRect(),px=(e.clientX-bb.left)/bb.width*W,i=Math.max(0,Math.min(pts.length-1,Math.round((px-l)/w*(pts.length-1)))),p=pts[i];$("#cl").setAttribute("x1",X(i));$("#cl").setAttribute("x2",X(i));$("#cp").setAttribute("cx",X(i));$("#cp").setAttribute("cy",Y(p.v));showTip("<b>"+M[p.m]+" "+p.y+"</b><br>Index "+p.v.toFixed(1),bb.left+X(i)/W*bb.width,bb.top+Y(p.v)/H*bb.height)}
+ svg.onpointermove=function(e){svg.classList.add("hov");at(e)};svg.onpointerdown=function(e){svg.classList.add("hov");at(e)};svg.onpointerleave=function(){svg.classList.remove("hov");hideTip();$("#cl").setAttribute("x1",-9);$("#cl").setAttribute("x2",-9);$("#cp").setAttribute("cx",-9)}}
+draw();
+document.querySelectorAll("[data-from]").forEach(function(b){b.onclick=function(){from=+b.dataset.from;document.querySelectorAll("[data-from]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}})})();
+
+/* ---------- numbeo bars ---------- */
+(function(){function mk(id,d,mx){$(id).innerHTML=d.map(function(x){return'<div class="brow'+(x[2]?" hl":"")+'"><span>'+x[0]+'</span><div class="t"><div class="f" style="--w:'+(x[1]/mx*100)+'%"></div></div><span class="v">'+(x[1]%1?x[1].toFixed(2):x[1])+' Kč</span></div>'}).join("")}
+mk("#nbBars",[["Domestic draft beer (pint)",69,1],["Imported beer (small bottle)",77],["Cappuccino",80.39],["Soft drink (small bottle)",48.96],["Bottled water (small)",36.20]],100);
+mk("#nbBars2",[["Inexpensive restaurant meal",238.5],["Fast-food combo meal",200]],250)})();
+
+/* ---------- range chart ---------- */
+(function(){var mx=450;$("#rng").innerHTML=D.map(function(d){return'<div class="rrow"><span>'+d[0].replace(" (0.5 l)","").replace(" (glass)","")+'</span><div class="tr" style="--l:'+(d[1]/mx*100)+'%;--w:'+((d[3]-d[1])/mx*100)+'%;--a:'+(d[2]/mx*100)+'%"><div class="fl"></div><div class="av"></div></div><div class="nums"><span>'+d[1]+'</span><span>avg <b>'+d[2]+'</b></span><span>'+d[3]+' Kč</span></div></div>'}).join("")})();
+})();
+</script>
+</body>
+</html>

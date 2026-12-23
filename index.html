@@ -7206,10 +7206,11 @@ function T_ov(){
 }
 function L_set(){var n=Math.round(num(P.guests)),f=fc(P,n),be=breakeven(P);return kv([["Expected profit",kc(f.profit),f.profit<0?"r":"g"],["Break-even",be==null?"Not reachable":be+" guests"],["Tickets to sell",fmt(f.soldN)],["Guests the room allows",fmt(attMax(P))]])}
 function T_set(){
-  return (wzFresh()?"":wizBtn())+sec("My parties ("+S.list.length+" of 3)",slotsHtml()+'<p class="em-hint">Your parties are saved on this phone, up to 3. Share link sends a link. When your friend opens it, the party opens in their Night Tab app and they can save their own copy.</p>')
-   +tplSec()+planSec()+sec("Quick numbers",'<div id="pm-live">'+L_set()+'</div>')
-   +sec("Party details",fld("Name","name",P.name)+'<div class="em-fr">'+fld("Date","date",P.date,"date")+fld("Venue","venue",P.venue)+'</div><div class="em-fr">'+fld("Doors","start",P.start,"time")+fld("Closing","end",P.end,"time")+'</div><div class="em-fr">'+nfld("Venue capacity","cap",P.cap)+nfld("Expected guests","guests",P.guests)+'</div>')
-   +sec("Assumptions that make the forecast accurate",'<p class="em-hint" style="margin:0 0 10px">Everything starts at zero. Fill in what is true for you. Ticket and drink prices should be what guests pay, VAT included.</p><div class="em-fr">'+nfld("No-shows, % of ticket holders","noShow",P.noShow,"0")+nfld("VAT in your prices, %","vat",P.vat,"0")+'</div><div class="em-fr">'+nfld("Ticketing fee, % of ticket sales","fee",P.fee,"0")+nfld("Card fee on the bar, %","barFee",P.barFee,"0")+'</div><div class="em-fr">'+nfld("Contingency on costs, %","cont",P.cont,"0")+nfld("Cost per ticket, K\u010D","fixedPG",P.fixedPG,"0")+'</div><p class="em-hint">No-shows: people who buy a ticket and do not come. They pay for the ticket but do not buy drinks. VAT: enter your rate if you are registered and ask your accountant if unsure. Contingency: extra room for surprises, added on top of your fixed costs. Cost per ticket: for example the wristband.</p>')
+  return (wzFresh()?"":wizBtn())+sec("My parties ("+S.list.length+" of 3)",slotsHtml()+'<p class="em-hint">Your parties are saved on this phone, up to 3. Share link sends a link. When your friend opens it, the party opens in their Night Tab app and they can save their own copy.</p>',"pm-s-parties")
+   +tplSec()+sec("Quick numbers",'<div id="pm-live">'+L_set()+'</div>',"pm-s-quick")
+   +sec("Party details",fld("Name","name",P.name)+'<div class="em-fr">'+fld("Date","date",P.date,"date")+fld("Venue","venue",P.venue)+'</div><div class="em-fr">'+fld("Doors","start",P.start,"time")+fld("Closing","end",P.end,"time")+'</div><div class="em-fr">'+nfld("Venue capacity","cap",P.cap)+nfld("Expected guests","guests",P.guests)+'</div>',"pm-s-details")
+   +sec("Assumptions that make the forecast accurate",'<p class="em-hint" style="margin:0 0 10px">Everything starts at zero. Fill in what is true for you. Ticket and drink prices should be what guests pay, VAT included.</p><div class="em-fr">'+nfld("No-shows, % of ticket holders","noShow",P.noShow,"0")+nfld("VAT in your prices, %","vat",P.vat,"0")+'</div><div class="em-fr">'+nfld("Ticketing fee, % of ticket sales","fee",P.fee,"0")+nfld("Card fee on the bar, %","barFee",P.barFee,"0")+'</div><div class="em-fr">'+nfld("Contingency on costs, %","cont",P.cont,"0")+nfld("Cost per ticket, K\u010D","fixedPG",P.fixedPG,"0")+'</div><p class="em-hint">No-shows: people who buy a ticket and do not come. They pay for the ticket but do not buy drinks. VAT: enter your rate if you are registered and ask your accountant if unsure. Contingency: extra room for surprises, added on top of your fixed costs. Cost per ticket: for example the wristband.</p>',"pm-s-assume")
+   +planSec()
 }
 /* ---- my parties: 3 slots, rename, copy, share link, import ---- */
 var PM_MAX=3,tapDelId=null;
@@ -7451,7 +7452,7 @@ function tplSec(){
     h+='<div class="pm-slot pm-tplc"><div class="pm-sl-h"><span class="pm-tpe">\uD83D\uDCCC</span><div><b>'+esc(t.name)+'</b><small>'+fmt(g)+' guests \u00B7 '+esc(t.p.start||"")+'\u2013'+esc(t.p.end||"")+'</small></div></div>'
      +'<div class="pm-sl-b"><button type="button" class="p" data-tp="use" data-ti="'+i+'">Use template</button><button type="button" data-tp="ren" data-ti="'+i+'">Rename</button><button type="button" class="del" data-tp="del" data-ti="'+i+'">'+(tapTplDel===t.id?"Tap again to delete":"Delete")+'</button></div></div>'});
   if(!a.length)h='<p class="em-hint">No templates yet. Tap Save as template on any party above.</p>';
-  return sec("My templates ("+a.length+" of "+TPL_MAX+")",'<div class="pm-slots">'+h+'</div><p class="em-hint">A template keeps everything except the date. Use template starts a new party from it in a free slot.</p>')}
+  return sec("My templates ("+a.length+" of "+TPL_MAX+")",'<div class="pm-slots">'+h+'</div><p class="em-hint">A template keeps everything except the date. Use template starts a new party from it in a free slot.</p>',"pm-s-tpl")}
 
 var PP_SIZES=["Small","Medium","Large"],PP_SIZEH=["about 50 guests","about 150 guests","about 400 guests"],PP_MOODS=["Chill","Dance","Classy","Playful"];
 /* [name, description, size, mood, guests, ticket price, start, end] */
@@ -7511,7 +7512,7 @@ function planSec(){
    +'<button type="button" class="pm-surp" data-pp="sur"><span class="dice">\uD83C\uDFB2</span> Surprise me<i></i></button>';
   if(PPS.sur!=null)h+='<div class="pm-pplab">Your surprise</div>'+ppCard(PPS.sur,1)+'<p class="em-hint pm-ppnote">Tap Surprise me again for another one.</p>';
   h+='<p class="em-hint pm-ppnote">Using an idea fills in the name, guests, ticket prices and times of the open party. Nothing else changes.</p></div>';
-  return sec("Plan your party templates",h)}
+  return sec("Plan your party templates",h,"pm-s-plan")}
 function ppApply(i){var d=IDEAS[i],r10=function(v){return Math.max(0,Math.round(v/10)*10)};
   P.name=d[0];P.guests=d[4];P.cap=Math.ceil(d[4]*1.2/10)*10;P.start=d[6];P.end=d[7];
   var q=function(f){return Math.max(1,Math.round(d[4]*f))};
@@ -8313,6 +8314,33 @@ textarea.pm-ta{min-height:110px}
 #pm-wiz .wz-nx{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,var(--amber,#eaa63a),#f6c768 45%,#f472b6)!important;box-shadow:0 16px 36px -10px color-mix(in srgb,var(--amber,#eaa63a) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.55)!important;font-size:19px!important;color:#050505!important}
 #pm-wiz .wz-nx:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:ppShine 3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#pm-wiz *{animation:none!important}}
+
+/* ===== Setup page sections ===== */
+#pm-s-parties,#pm-s-tpl,#pm-s-quick,#pm-s-details,#pm-s-assume,#pm-s-plan{position:relative;padding:22px 20px 24px!important;border-radius:26px!important;background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.015) 55%),#101014!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 18px 40px -26px #000!important;border:0!important;margin-bottom:22px!important}
+#pm-s-parties>h3,#pm-s-tpl>h3,#pm-s-quick>h3,#pm-s-details>h3,#pm-s-assume>h3,#pm-s-plan>h3{display:flex;align-items:center;gap:14px;margin:0 0 22px!important;font-size:18px!important;letter-spacing:-.01em}
+#pm-s-parties>h3:before,#pm-s-tpl>h3:before,#pm-s-quick>h3:before,#pm-s-details>h3:before,#pm-s-assume>h3:before,#pm-s-plan>h3:before{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--amber,#eaa63a) 32%,transparent),rgba(167,139,250,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#pm-s-parties>h3:before{content:"\1F389"}
+#pm-s-tpl>h3:before{content:"\1F4CC"}
+#pm-s-quick>h3:before{content:"\26A1"}
+#pm-s-details>h3:before{content:"\1F4DD"}
+#pm-s-assume>h3:before{content:"\1F9EE"}
+#pm-s-plan>h3:before{content:"\2728"}
+#pm-s-quick .pm-k{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pm-s-quick .pm-k>div{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#pm-s-quick .pm-k small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+#pm-s-quick .pm-k b{font-size:22px;letter-spacing:-.02em}
+#pm-s-quick .pm-k .g b{color:var(--good,#5ccf9b)}
+#pm-s-quick .pm-k .r b{color:var(--bad,#f0806b)}
+#pm-s-details .pm-f,#pm-s-assume .pm-f{gap:10px!important;margin-bottom:20px!important}
+#pm-s-details .pm-f>span,#pm-s-assume .pm-f>span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:700}
+#pm-s-details .pm-in,#pm-s-assume .pm-in{min-height:58px;border-radius:16px!important;border:1.5px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.05)!important;transition:border-color .2s,box-shadow .2s}
+#pm-s-details .pm-in:focus,#pm-s-assume .pm-in:focus{outline:none;border-color:var(--amber,#eaa63a)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--amber,#eaa63a) 20%,transparent)}
+#pm-s-details .em-fr,#pm-s-assume .em-fr{gap:16px}
+#pm-s-assume .em-hint{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);line-height:1.55}
+#pm-s-plan{background:radial-gradient(120% 40% at 0% 0%,color-mix(in srgb,var(--amber,#eaa63a) 12%,transparent),transparent 70%),radial-gradient(120% 40% at 100% 0%,rgba(167,139,250,.12),transparent 70%),#101014!important}
+#pntEM #pm-s-parties>h3::before,#pntEM #pm-s-tpl>h3::before,#pntEM #pm-s-quick>h3::before,#pntEM #pm-s-details>h3::before,#pntEM #pm-s-assume>h3::before,#pntEM #pm-s-plan>h3::before{width:44px!important;height:44px!important;border-radius:15px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--amber,#eaa63a) 32%,transparent),rgba(167,139,250,.16))!important;display:grid!important;place-items:center;font-size:22px;line-height:1}
+#pntEM #pm-s-parties>h3,#pntEM #pm-s-tpl>h3,#pntEM #pm-s-quick>h3,#pntEM #pm-s-details>h3,#pntEM #pm-s-assume>h3,#pntEM #pm-s-plan>h3{gap:14px!important;margin-bottom:22px!important;font-size:18px!important}
+#pm-s-details .em-fr,#pm-s-assume .em-fr{align-items:end}
 </style>
 <script id="pnt-stg">/* Storage: free space, what is saved, and clear each item on its own. */
 (function(){

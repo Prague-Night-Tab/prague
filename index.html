@@ -7530,7 +7530,7 @@ function planAct(k,v){
     PPS.tap=null;ppApply(v);rBody();try{ov.scrollTop=keep}catch(e){}flash("Idea applied. Check the details in Setup, Tickets and Budget.");return}
   rBody();try{ov.scrollTop=keep}catch(e){}}
 /* ---- same look for every section: icon badge on each title ---- */
-var PM_HI=[["attention","\u26A0\uFE0F"],["parties","\uD83C\uDF89"],["template","\uD83D\uDCCC"],["plan your party","\u2728"],["quick","\u26A1"],["detail","\uD83D\uDCDD"],["assumption","\uD83E\uDDEE"],["set up","\uD83E\uDDF0"],["sponsor","\uD83E\uDD1D"],["staff","\uD83D\uDC65"],["crew","\uD83D\uDC65"],["attendance","\uD83D\uDC65"],["guest","\uD83D\uDC65"],["ticket","\uD83C\uDF9F\uFE0F"],["drink","\uD83C\uDF78"],["bar","\uD83C\uDF78"],["rank","\uD83C\uDFC6"],["against","\uD83C\uDFC6"],["value","\uD83D\uDC8E"],["glance","\uD83D\uDC40"],["scenario","\uD83D\uDCC8"],["forecast","\uD83D\uDCC8"],["profit","\uD83D\uDCB0"],["money","\uD83D\uDCB0"],["revenue","\uD83D\uDCB0"],["cost","\uD83D\uDCB8"],["pace","\u23F1\uFE0F"],["run of show","\uD83D\uDD58"],["night on a line","\uD83D\uDD58"],["readiness","\u2705"],["progress","\u2705"],["preparation","\u2705"],["to-do","\u2705"],["caption","\u270D\uFE0F"],["words","\u270D\uFE0F"],["reel","\uD83C\uDFAC"],["story","\uD83D\uDCF1"],["posting","\uD83D\uDCC5"],["image","\uD83D\uDDBC\uFE0F"],["look","\uD83C\uDFA8"],["share","\uD83D\uDCE4"],["everything","\uD83D\uDCE6"],["table","\uD83D\uDCCA"],["save","\uD83C\uDFF7\uFE0F"],["how many","\uD83C\uDFAF"],["moves","\uD83C\uDFAF"]];
+var PM_HI=[["venue","\uD83D\uDCCD"],["attention","\u26A0\uFE0F"],["parties","\uD83C\uDF89"],["template","\uD83D\uDCCC"],["plan your party","\u2728"],["quick","\u26A1"],["detail","\uD83D\uDCDD"],["assumption","\uD83E\uDDEE"],["set up","\uD83E\uDDF0"],["sponsor","\uD83E\uDD1D"],["staff","\uD83D\uDC65"],["crew","\uD83D\uDC65"],["attendance","\uD83D\uDC65"],["guest","\uD83D\uDC65"],["ticket","\uD83C\uDF9F\uFE0F"],["drink","\uD83C\uDF78"],["bar","\uD83C\uDF78"],["rank","\uD83C\uDFC6"],["against","\uD83C\uDFC6"],["value","\uD83D\uDC8E"],["glance","\uD83D\uDC40"],["scenario","\uD83D\uDCC8"],["forecast","\uD83D\uDCC8"],["profit","\uD83D\uDCB0"],["money","\uD83D\uDCB0"],["revenue","\uD83D\uDCB0"],["cost","\uD83D\uDCB8"],["pace","\u23F1\uFE0F"],["run of show","\uD83D\uDD58"],["night on a line","\uD83D\uDD58"],["readiness","\u2705"],["progress","\u2705"],["preparation","\u2705"],["to-do","\u2705"],["caption","\u270D\uFE0F"],["words","\u270D\uFE0F"],["reel","\uD83C\uDFAC"],["story","\uD83D\uDCF1"],["posting","\uD83D\uDCC5"],["image","\uD83D\uDDBC\uFE0F"],["look","\uD83C\uDFA8"],["share","\uD83D\uDCE4"],["everything","\uD83D\uDCE6"],["table","\uD83D\uDCCA"],["save","\uD83C\uDFF7\uFE0F"],["how many","\uD83C\uDFAF"],["moves","\uD83C\uDFAF"]];
 function pmHi(t){t=(t||"").toLowerCase();for(var i=0;i<PM_HI.length;i++)if(t.indexOf(PM_HI[i][0])>-1)return PM_HI[i][1];return"\u2728"}
 function pmDeco(){var o=document.getElementById("pntEM");if(!o)return;
   var hs=o.querySelectorAll("section:not(.pm-post):not(.pm-hero2)>h3:not(.pm-hd)");
@@ -7543,6 +7543,26 @@ function pmFit(){var o=document.getElementById("pntEM");if(!o)return;
     while(e.clientWidth>0&&e.scrollWidth>e.clientWidth+1&&n<10&&fs>10){fs*=.9;e.style.fontSize=fs+"px";n++}
     e.__fit=e.textContent}}
 try{new MutationObserver(function(){if(window.__pmFitBusy)return;window.__pmFitBusy=1;try{pmFit()}catch(e){}window.__pmFitBusy=0}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+/* ---- pick a venue that is already in the app: drink prices fill in by themselves ---- */
+function vpMid(a){return a&&a[0]>0?Math.round((a[0]+(a[1]||a[0]))/2/5)*5:0}
+function vpFind(n){var B=window.__bbc||[];for(var i=0;i<B.length;i++)if(B[i].n===n)return B[i];return null}
+function vpRows(q){var B=window.__bbc||[];q=(q||"").toLowerCase().trim();
+  return B.filter(function(b){return b.n&&(b.bm||b.ck||b.wg)&&(!q||b.n.toLowerCase().indexOf(q)>-1||(b.ad||"").toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return(b.r&&b.r[1]||0)-(a.r&&a.r[1]||0)}).slice(0,8)}
+function vpHtml(q){var r=vpRows(q);if(!r.length)return'<p class="em-hint">No venue with drink prices matches. Type a different name or street.</p>';
+  return r.map(function(b){var c=[];if(vpMid(b.bm))c.push("\uD83C\uDF7A "+kc(vpMid(b.bm)));if(vpMid(b.ck))c.push("\uD83C\uDF78 "+kc(vpMid(b.ck)));if(vpMid(b.wg))c.push("\uD83C\uDF77 "+kc(vpMid(b.wg)));
+    return'<div class="pm-vp"><div><b>'+esc(b.n)+'</b><small>'+esc(b.ad||b.ty||"")+'</small><div class="pm-vpc">'+c.map(function(x){return"<span>"+x+"</span>"}).join("")+'</div></div><button type="button" data-vp="'+esc(b.n)+'">Use this venue</button></div>'}).join("")}
+function vpSec(){var cur=vpFind(P.venue);
+  var note=cur?'<div class="em-msg i"><span>\uD83D\uDCCD</span><span><b>'+esc(cur.n)+'</b> is in the app. Its drink prices are on the Bar tab. Change them there any time.</span></div>':"";
+  return sec("Pick a venue from the app",'<p class="em-hint" style="margin:0 0 14px">Search the venues already in Night Tab. Choosing one sets the venue and fills in the beer, cocktail and wine prices, so your bar sales and profit are worked out for you. Prices are the ones the app holds for that venue, taken at the middle of the range. Check them with the venue.</p>'+note
+   +'<label class="pm-f"><span>Search by name or street</span><input id="pm-vsq" class="pm-in" type="search" autocomplete="off" placeholder="For example Lod Pivovar"></label><div id="pm-vsr">'+vpHtml("")+'</div>',"pm-s-venue")}
+var __T_set0=T_set;T_set=function(){var h=__T_set0(),i=h.indexOf('<section id="pm-s-details"');return i<0?h:h.slice(0,i)+vpSec()+h.slice(i)};
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.id==="pm-vsq"){var r=document.getElementById("pm-vsr");if(r)r.innerHTML=vpHtml(t.value)}},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-vp]");if(!b||!document.getElementById("pntEM"))return;
+  e.preventDefault();e.stopPropagation();var v=vpFind(b.getAttribute("data-vp"));if(!v)return;
+  P.venue=v.n;var got=[];
+  if(vpMid(v.bm)){P.bar.bp=vpMid(v.bm);got.push("beer")}if(vpMid(v.ck)){P.bar.cp=vpMid(v.ck);got.push("cocktail")}if(vpMid(v.wg)){P.bar.wp=vpMid(v.wg);got.push("wine")}
+  sv();try{$("#pm-sub").textContent=(P.name||"")+(P.date?" \u00B7 "+dl(P.date,{day:"numeric",month:"short",year:"numeric"}):"")}catch(x){}
+  rBody();flash(v.n+" chosen. Prices filled in: "+got.join(", ")+".")},true);
 function T_inc(){
   return sec("Sponsors and other income",P.spons.map(function(s,i){return'<div class="pm-row" style="grid-template-columns:1fr 100px 28px"><input class="pm-in" style="text-align:left" data-pk="'+i+'" data-f="n" value="'+esc(s.n)+'"><input data-pk="'+i+'" data-f="a" type="number" min="0" step="any" inputmode="decimal" placeholder="K\u010D" value="'+(num(s.a)||"")+'">'+delBtn("spons",i)+'</div>'}).join("")+'<form id="pm-spf" class="em-form" style="margin-top:10px"><div class="em-fr"><input name="n" placeholder="Sponsor or partner" required maxlength="40"><input name="a" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount in K\u010D" required></div><button class="em-sub" type="submit">Add sponsor</button></form>')
 
@@ -8363,6 +8383,13 @@ textarea.pm-ta{min-height:110px}
 #pntEM .pm-sc{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #pntEM .pm-sc>div,#pntEM .pm-sps>div{min-width:0;max-width:100%}
 #pntEM .pm-sps b,#pntEM .pm-sc b{overflow-wrap:anywhere}
+.pm-vp{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;margin-top:12px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pm-vp>div{min-width:0}
+.pm-vp b{display:block;font-size:16px}
+.pm-vp small{display:block;opacity:.6;margin:4px 0 10px;font-size:12px}
+.pm-vpc{display:flex;flex-wrap:wrap;gap:8px}
+.pm-vpc span{padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.07)}
+.pm-vp button{all:unset;flex:none;cursor:pointer;padding:12px 16px;border-radius:14px;font-weight:800;font-size:14px;text-align:center;color:#050505;background:var(--amber,#eaa63a)}
 </style>
 <script id="pnt-stg">/* Storage: free space, what is saved, and clear each item on its own. */
 (function(){

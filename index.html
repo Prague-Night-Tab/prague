@@ -6484,6 +6484,9 @@ function fc(p,att,o){ // att = guests who attend. Tickets sold = att / (1 - no-s
 }
 function breakeven(p){var n=attMax(p);for(var a=0;a<=n;a++){if(fc(p,a).profit>=0)return a}return null}
 function hist(p){var n=attMax(p),o=[],st=Math.max(1,Math.round(n/40));for(var a=0;a<=n;a+=st)o.push([a,fc(p,a).profit]);if(o[o.length-1][0]!==n)o.push([n,fc(p,n).profit]);return o}
+
+function histX(p){var n0=attMax(p),mxA=n0;try{[p.sc.lo,p.sc.mid,p.sc.hi].forEach(function(s){var a=scA(p,s);if(a>mxA)mxA=a})}catch(e){}
+  var o=hist(p);if(mxA>n0){var st=Math.max(1,Math.round(mxA/40));p.__scen=true;try{for(var a=o[o.length-1][0]+st;a<mxA;a+=st)o.push([a,fc(p,a).profit]);o.push([mxA,fc(p,mxA).profit])}finally{p.__scen=false}}return o}
 function avgTicket(p,att){var ns=nsr(p),sold=ns?Math.ceil(att/(1-ns)):Math.round(att),t=tickets(p,sold);return sold?t.rev/sold:0}
 function scA(p,pc){var g=Math.round(num(p.guests)*pc/100);return pc>100?Math.min(g,num(p.cap)||1e9):Math.min(g,attMax(p))}
 function ckList(p){
@@ -6513,10 +6516,10 @@ function legend(L){var tot=L.reduce(function(a,g){return a+g.v},0)||1;return'<di
 function axY(h,mx,w,pad,n,neg){var o="";for(var i=0;i<=n;i++){var v=(neg?-mx:0)+(neg?2*mx:mx)*i/n,y=h-pad-(h-pad*2)*i/n;o+='<line x1="'+pad+'" x2="'+(w-6)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(pad-6)+'" y="'+(y+3)+'" text-anchor="end" class="ax">'+ak(v)+'</text>'}return o}
 function hbars(rows,unit){var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r.v)}))||1;return'<div class="em-hb">'+rows.map(function(r,i){return'<div class="em-hr em-tp" data-tip="'+esc(r.tip||r.n)+'"><span class="n">'+esc(r.n)+'</span><span class="t"><i style="width:'+Math.max(2,Math.abs(r.v)/mx*100)+'%;background:'+r.c+';animation-delay:'+i*50+'ms"></i></span><b>'+(unit?unit(r.v):kc(r.v))+'</b></div>'}).join("")+'</div>'}
 function profitLine(p,be){
-  var H=hist(p),W=340,Ht=200,P_=36,mn=Math.min.apply(null,H.map(function(x){return x[1]})),mx=Math.max.apply(null,H.map(function(x){return x[1]})),lo=Math.min(0,mn),hi=Math.max(0,mx);if(hi===lo)hi=lo+1;var pad=(hi-lo)*.08;lo-=pad;hi+=pad;var n=H[H.length-1][0]||1;
-  var X=function(a){return P_+(W-P_-10)*a/n},Y=function(v){return Ht-P_-(Ht-P_*2)*(v-lo)/(hi-lo)};
-  var h="";for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4,y=Y(v);h+='<line x1="'+P_+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(P_-6)+'" y="'+(y+3)+'" text-anchor="end" class="ax">'+ak(v)+'</text>'}
-  h+='<line x1="'+P_+'" x2="'+(W-6)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#8aa3bd" stroke-width="1.5"/>';
+  var H=histX(p),W=340,Ht=200,P_=36,mn=Math.min.apply(null,H.map(function(x){return x[1]})),mx=Math.max.apply(null,H.map(function(x){return x[1]})),lo=Math.min(0,mn),hi=Math.max(0,mx);if(hi===lo)hi=lo+1;var pad=(hi-lo)*.08;lo-=pad;hi+=pad;var n=H[H.length-1][0]||1;
+  var PL=48,X=function(a){return PL+(W-PL-26)*a/n},Y=function(v){return Ht-P_-(Ht-P_*2)*(v-lo)/(hi-lo)};
+  var h="";for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4,y=Y(v);h+='<line x1="'+PL+'" x2="'+(W-14)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(PL-6)+'" y="'+(y+3)+'" text-anchor="end" class="ax">'+ak(v)+'</text>'}
+  h+='<line x1="'+PL+'" x2="'+(W-14)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#8aa3bd" stroke-width="1.5"/>';
   var pts=H.map(function(x){return X(x[0])+","+Y(x[1])}).join(" ");
   h+='<polyline class="em-ln" points="'+pts+'" fill="none" stroke="#f472b6" stroke-width="2.8" stroke-linejoin="round"/>';
   if(be!=null){h+='<line x1="'+X(be)+'" x2="'+X(be)+'" y1="'+P_+'" y2="'+(Ht-P_)+'" stroke="#fbbf24" stroke-dasharray="4 4"/><g class="em-tp" data-tip="'+esc("Break-even: "+be+" guests. With this many guests you cover all your costs. Fewer and you lose money, more and you make a profit.")+'"><circle cx="'+X(be)+'" cy="'+Y(0)+'" r="20" fill="transparent"/><circle cx="'+X(be)+'" cy="'+Y(0)+'" r="7" fill="#fbbf24" stroke="#0a121e" stroke-width="2"/></g><text x="'+X(be)+'" y="'+(P_-6)+'" text-anchor="middle" class="ax" fill="#fbbf24">break-even '+be+'</text>'}
@@ -6588,7 +6591,7 @@ function T_bud(){
 function L_bud(){
   var by={};costLines(P).forEach(function(c){by[c.c]=(by[c.c]||0)+c.v});var sc=staffCost(P);if(sc)by.Staff=sc;
   var L=Object.keys(by).map(function(k){return{n:k,v:by[k],c:CATC[k]||"#94a3b8"}}).filter(function(g){return g.v>0}).sort(function(a,b){return b.v-a.v}),tot=L.reduce(function(a,g){return a+g.v},0);
-  return'<div class="em-ch">'+donut(L,kc(tot),"fixed costs")+'</div>'+legend(L)+kv([["Fixed costs",kc(tot)],["Per guest",P.guests?kc(tot/num(P.guests)):"\u2013"]])
+  return'<div class="em-ch">'+donut(L,kc(tot),"fixed costs")+'</div>'+legend(L)+kv([["Fixed costs",kc(tot)],["Per guest",num(P.guests)>0?kc(tot/num(P.guests)):"\u2013"]])
 }
 function T_tix(){
   var n=Math.round(num(P.guests)),t=tierRows(P);
@@ -7007,7 +7010,7 @@ function G_flow(c){
     h+='<path d="M'+(lx+nw)+" "+a0+"C"+mid+" "+a0+" "+mid+" "+b0+" "+rx+" "+b0+"L"+rx+" "+(b0+fl)+"C"+mid+" "+(b0+fl)+" "+mid+" "+(a0+fl)+" "+(lx+nw)+" "+(a0+fl)+'Z" fill="'+s.c+'" opacity=".38"/>'})});
   var ly=spread(src.map(function(s){return s.y+s.h/2}),64,c.y+40,c.y+c.h-40),ry2=spread(R.map(function(r){return r.y+r.h/2}),64,c.y+36,c.y+c.h-36);
   src.forEach(function(s,i){h+=rc(lx,s.y,nw,Math.max(3,s.h),6,s.c)+tx(lx-18,ly[i]-2,s.n,32,800,Z.fg,"end")+tx(lx-18,ly[i]+34,kc(s.v),28,600,Z.mut,"end")});
-  R.forEach(function(r,i){h+=rc(rx,r.y,nw,Math.max(3,r.h),6,r.c)+tx(rx+nw+18,ry2[i]+2,r.n,28,800,Z.fg)+tx(rx+nw+18,ry2[i]+30,kc(r.v)+" \u00B7 "+Math.round(r.v/T*100)+"%",23,600,Z.mut)});
+  R.forEach(function(r,i){h+=rc(rx,r.y,nw,Math.max(3,r.h),6,r.c)+tx(rx+nw+18,ry2[i]+2,r.n.replace("Production & decor","Production").replace("Fees and per guest","Fees").slice(0,14),28,800,Z.fg)+tx(rx+nw+18,ry2[i]+30,kc(r.v)+" \u00B7 "+Math.round(r.v/T*100)+"%",23,600,Z.mut)});
   return h
 }
 function G_waffle(c){
@@ -7068,7 +7071,7 @@ function G_pos(c){
   return h
 }
 function G_fc(c){
-  var n=attMax(P),H=hist(P),be=breakeven(P),h="",mn=Math.min.apply(null,H.map(function(x){return x[1]})),mx=Math.max.apply(null,H.map(function(x){return x[1]})),lo=Math.min(0,mn),hi=Math.max(0,mx);if(hi===lo)hi=lo+1;var pd_=(hi-lo)*.1;lo-=pd_;hi+=pd_;
+  var H=histX(P),n=H[H.length-1][0],be=breakeven(P),h="",mn=Math.min.apply(null,H.map(function(x){return x[1]})),mx=Math.max.apply(null,H.map(function(x){return x[1]})),lo=Math.min(0,mn),hi=Math.max(0,mx);if(hi===lo)hi=lo+1;var pd_=(hi-lo)*.1;lo-=pd_;hi+=pd_;
   var ch=Math.min(520,c.h-330),px=70,X1=function(a){return c.x+px+(c.w-px-24)*a/(n||1)},Y1=function(v){return c.y+40+(ch-80)*(1-(v-lo)/(hi-lo))};
   h+=gl(c.x,c.y,c.w,ch,32);
   niceT(lo,hi,4).forEach(function(v){var y=Y1(v);h+='<line x1="'+(c.x+px)+'" x2="'+(c.x+c.w-24)+'" y1="'+y+'" y2="'+y+'" stroke="'+Z.line+'" stroke-width="1.5"/>'+tx(c.x+px-12,y+7,ak(v),20,500,Z.mut,"end")});
@@ -7533,6 +7536,13 @@ function pmDeco(){var o=document.getElementById("pntEM");if(!o)return;
   var hs=o.querySelectorAll("section:not(.pm-post):not(.pm-hero2)>h3:not(.pm-hd)");
   for(var i=0;i<hs.length;i++){var h=hs[i],e=document.createElement("span");e.className="pm-hi";e.setAttribute("aria-hidden","true");e.textContent=pmHi(h.textContent);h.insertBefore(e,h.firstChild);h.classList.add("pm-hd");h.parentNode.classList.add("pm-sx")}}
 try{var __pmO=new MutationObserver(function(){if(window.__pmDecoBusy)return;window.__pmDecoBusy=1;try{pmDeco()}catch(e){}window.__pmDecoBusy=0});__pmO.observe(document.body||document.documentElement,{childList:true,subtree:true})}catch(e){}
+/* shrink long figures so they never leave their tile */
+function pmFit(){var o=document.getElementById("pntEM");if(!o)return;
+  var L=o.querySelectorAll(".pm-sps b,.pm-sc b,.pm-k b,.pm-hero2 b,.pm-sx strong,.pm-h1 b");
+  for(var i=0;i<L.length;i++){var e=L[i];if(e.__fit===e.textContent)continue;e.style.fontSize="";var fs=parseFloat(getComputedStyle(e).fontSize),n=0;
+    while(e.clientWidth>0&&e.scrollWidth>e.clientWidth+1&&n<10&&fs>10){fs*=.9;e.style.fontSize=fs+"px";n++}
+    e.__fit=e.textContent}}
+try{new MutationObserver(function(){if(window.__pmFitBusy)return;window.__pmFitBusy=1;try{pmFit()}catch(e){}window.__pmFitBusy=0}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
 function T_inc(){
   return sec("Sponsors and other income",P.spons.map(function(s,i){return'<div class="pm-row" style="grid-template-columns:1fr 100px 28px"><input class="pm-in" style="text-align:left" data-pk="'+i+'" data-f="n" value="'+esc(s.n)+'"><input data-pk="'+i+'" data-f="a" type="number" min="0" step="any" inputmode="decimal" placeholder="K\u010D" value="'+(num(s.a)||"")+'">'+delBtn("spons",i)+'</div>'}).join("")+'<form id="pm-spf" class="em-form" style="margin-top:10px"><div class="em-fr"><input name="n" placeholder="Sponsor or partner" required maxlength="40"><input name="a" type="number" min="0" step="any" inputmode="decimal" placeholder="Amount in K\u010D" required></div><button class="em-sub" type="submit">Add sponsor</button></form>')
 
@@ -8340,6 +8350,19 @@ textarea.pm-ta{min-height:110px}
 #pntEM .pm-sx .em-fr{gap:16px;align-items:end}
 #pntEM .pm-sx>.em-hint{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);line-height:1.55}
 #pm-s-plan{background:radial-gradient(120% 40% at 0% 0%,color-mix(in srgb,var(--amber,#eaa63a) 12%,transparent),transparent 70%),radial-gradient(120% 40% at 100% 0%,rgba(167,139,250,.12),transparent 70%),#101014!important}
+/* narrow phones: wrap instead of clipping */
+#pntEM .em-chips,#pntEM .pm-btns{flex-wrap:wrap!important}
+#pntEM .em-chip,#pntEM .pm-btns>*{max-width:100%;min-width:0}
+#pntEM .em-tabs button{padding-left:10px!important;padding-right:10px!important;white-space:nowrap}
+#pntEM span.n{white-space:normal!important;min-width:0;overflow-wrap:anywhere}
+@media (max-width:360px){#pntEM .em-tabs button{font-size:12.5px!important;padding-left:6px!important;padding-right:6px!important}}
+#pntEM .pm-k{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#pntEM .pm-k>div,#pntEM .pm-k>div>*{min-width:0;max-width:100%}
+#pntEM .pm-k b{overflow-wrap:anywhere}
+@media (max-width:360px){#pntEM .em-tabs button{font-size:12px!important;padding-left:4px!important;padding-right:4px!important;letter-spacing:-.01em}}
+#pntEM .pm-sc{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#pntEM .pm-sc>div,#pntEM .pm-sps>div{min-width:0;max-width:100%}
+#pntEM .pm-sps b,#pntEM .pm-sc b{overflow-wrap:anywhere}
 </style>
 <script id="pnt-stg">/* Storage: free space, what is saved, and clear each item on its own. */
 (function(){

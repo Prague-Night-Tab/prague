@@ -9632,6 +9632,8 @@ function inject(){[".ps-ig",".pli-grid"].forEach(function(sel){[].forEach.call(d
   b.addEventListener("click",function(e){e.stopPropagation();var sa=document.getElementById("pnt-santa");sa&&sa.classList.remove("ipo");open()});
   if(after&&after.nextSibling)g.insertBefore(b,after.nextSibling);else if(after)g.appendChild(b);else g.insertBefore(b,g.firstChild)})})}
 try{new MutationObserver(function(){clearTimeout(inject._t);inject._t=setTimeout(inject,160)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* nudge every injector (Data Core, Users, Atlas) whenever the page changes or is tapped, so a panel built late still gets its buttons */
+try{var nudge=function(){try{var d=document.createElement("i");d.hidden=true;document.body.appendChild(d);setTimeout(function(){d.remove()},30)}catch(e){}};document.addEventListener("click",function(){setTimeout(nudge,120);setTimeout(nudge,700)},true);var nn=0,iv=setInterval(function(){nudge();if(++nn>12)clearInterval(iv)},1500)}catch(e){}
 setTimeout(inject,900);
 })();
 </script>

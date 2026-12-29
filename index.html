@@ -8462,8 +8462,8 @@ function laceWarp(c,img,q,PW,PH,mode,al){var N=70,sh=PH/N;function P2(u,v){var x
   c.globalCompositeOperation=mode;c.globalAlpha=al;for(var j=0;j<N;j++){var a=P2(0,j/N),b=P2(1,j/N),e=P2(0,(j+1)/N);c.setTransform((b[0]-a[0])/PW,(b[1]-a[1])/PW,(e[0]-a[0])/sh,(e[1]-a[1])/sh,a[0],a[1]);c.drawImage(img,0,j*sh,PW,sh+.8,0,0,PW,sh+.8)}c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation="source-over"}
 function laceCard(kind){
   var k=CARTE_MAP[kind]||({itinerary:"run",drinks:"drinks"})[kind];if(!k)return null;laceLoad();if(!LACE_OK)return null;
-  var f=facts(),SER=MSERIF,INK="#12050a",SS=3,BW=780,BH=1215,CW=380,CH=787;
-  var LB=document.createElement("canvas");LB.width=BW*SS;LB.height=BH*SS;var b=LB.getContext("2d"),LC=document.createElement("canvas");LC.width=CW*SS;LC.height=CH*SS;var d=LC.getContext("2d");b.scale(SS,SS);d.scale(SS,SS);
+  var f=facts(),SER=MSERIF,INK="#12050a",SB=1.5,SS=2.2,BW=780,BH=1215,CW=380,CH=787;
+  var LB=document.createElement("canvas");LB.width=Math.round(BW*SB);LB.height=Math.round(BH*SB);var b=LB.getContext("2d"),LC=document.createElement("canvas");LC.width=CW*SS;LC.height=CH*SS;var d=LC.getContext("2d");b.scale(SB,SB);d.scale(SS,SS);
   var fg=b.createLinearGradient(0,0,BW,BH);fg.addColorStop(0,"#9a742d");fg.addColorStop(.3,"#f0d78f");fg.addColorStop(.55,"#bf9340");fg.addColorStop(.8,"#f3dfa3");fg.addColorStop(1,"#a87d34");
   function tx(g,t,x,y,px,sp,font,al,col,wt,it,maxW){g.font=(it?"italic ":"")+(wt||"400")+" "+px+"px "+font;try{g.letterSpacing=sp+"px"}catch(e){}var wd=g.measureText(t).width;while(maxW&&wd>maxW&&px>12){px-=2;sp=sp*px/(px+2);g.font=(it?"italic ":"")+(wt||"400")+" "+px+"px "+font;try{g.letterSpacing=sp+"px"}catch(e){}wd=g.measureText(t).width}g.fillStyle=col;g.textAlign="left";var xx=al==="c"?x-(wd-sp)/2:al==="r"?x-wd:x;g.fillText(t,xx,y);try{g.letterSpacing="0px"}catch(e){}return px}
   function wrap(g,t,px,sp,wt,maxW,it){g.font=(it?"italic ":"")+wt+" "+px+"px "+SER;try{g.letterSpacing=sp+"px"}catch(e){}var ws=String(t).split(" "),ls=[],cu="";ws.forEach(function(w){var tt=cu?cu+" "+w:w;if(cu&&g.measureText(tt).width>maxW){ls.push(cu);cu=w}else cu=tt});if(cu)ls.push(cu);try{g.letterSpacing="0px"}catch(e){}return ls}
@@ -8509,7 +8509,7 @@ function laceCard(kind){
   var BQ=[[103,589],[531,498],[656,1174],[224,1252]],CQ=[[617,684],[1030,805],[872,1483],[457,1355]];
   function lerp(q,u,v){var x0=q[0][0]+(q[3][0]-q[0][0])*v,y0=q[0][1]+(q[3][1]-q[0][1])*v,x1=q[1][0]+(q[2][0]-q[1][0])*v,y1=q[1][1]+(q[2][1]-q[1][1])*v;return[x0+(x1-x0)*u,y0+(y1-y0)*u]}
   var U0=.40,U1=.97,V0=.06,V1=.79,sub=[lerp(CQ,U0,V0),lerp(CQ,U1,V0),lerp(CQ,U1,V1),lerp(CQ,U0,V1)];
-  c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";laceWarp(c,LB,BQ,BW*SS,BH*SS,"source-over",.97);laceWarp(c,LC,sub,CW*SS,CH*SS,"multiply",1);return cv}
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";laceWarp(c,LB,BQ,LB.width,LB.height,"source-over",.97);laceWarp(c,LC,sub,LC.width,LC.height,"multiply",1);LB.width=LB.height=LC.width=LC.height=1;return cv}
 laceLoad();
 /* Elegante: Italian stationery. Ivory paper, gold hairline arch, burgundy lettering. */
 function luxeCard(kind){

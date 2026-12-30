@@ -7349,15 +7349,15 @@ function igShare(k,H,files){
     fl.forEach(function(f){dlBlob(f,f.name)});flash("Image saved. The caption is copied, so you can paste it under the photo.")})}
 /* ================= OVERVIEW (infographic) and SETUP ================= */
 function beBar(){
-  zset();var W=936,H=316,n=attMax(P),be=breakeven(P),S3=sc3(),h=svgDefs(),x0=26,tw=W-52,X1=function(a){return x0+tw*Math.min(a,n)/(n||1)},ty=70;
-  h+=rc(x0,ty,tw,36,18,Z.track);
+  zset();var ZF="var(--text)",ZM="color-mix(in srgb,var(--text) 68%,transparent)",ZC="var(--surface-2,#1b1b1b)",ZL="var(--line-strong,#3d3d3d)",ZT="color-mix(in srgb,var(--text) 14%,transparent)",W=936,H=316,n=attMax(P),be=breakeven(P),S3=sc3(),h=svgDefs(),x0=26,tw=W-52,X1=function(a){return x0+tw*Math.min(a,n)/(n||1)},ty=70;
+  h+=rc(x0,ty,tw,36,18,ZT);
   if(be==null)h+=rc(x0,ty,tw,36,18,RED,'opacity=".55"');else{h+=rc(x0,ty,Math.max(10,X1(be)-x0),36,18,RED,'opacity=".55"')+rc(X1(be),ty,Math.max(10,x0+tw-X1(be)),36,18,GRN,'opacity=".75"')}
   if(be!=null)h+='<line x1="'+X1(be)+'" x2="'+X1(be)+'" y1="'+(ty-14)+'" y2="'+(ty+50)+'" stroke="'+AMB+'" stroke-width="4"/>'+tx(Math.max(130,Math.min(W-130,X1(be))),ty-26,"break-even "+be+" guests",24,800,AMB,"middle");
-  S3.forEach(function(s){h+='<circle cx="'+X1(s.a)+'" cy="'+(ty+18)+'" r="14" fill="'+s.c+'" stroke="'+(Z.dk?"#0b0720":"#fff")+'" stroke-width="4"/>'});
-  var cw=(W-52)/3;S3.forEach(function(s,i){var x=x0+i*cw;h+=rc(x,206,cw-14,100,22,Z.card,'stroke="'+Z.line+'" stroke-width="1.5"')+'<circle cx="'+(x+26)+'" cy="234" r="9" fill="'+s.c+'"/>'+tx(x+46,242,s.n+" \u00B7 "+s.a,22,700,Z.fg)+tx(x+20,288,ak(s.f.profit)+" K\u010D",34,900,s.f.profit<0?RED:GRN)});
-  [["org","Organizer","#a3e635"],["bar","Venue","#22d3ee"]].forEach(function(L,i){var b=beSplit(P,L[0]);if(b!=null)h+='<line x1="'+X1(b)+'" x2="'+X1(b)+'" y1="'+(ty+36)+'" y2="'+(ty+52)+'" stroke="'+L[2]+'" stroke-width="5" stroke-linecap="round"/>';h+='<circle cx="'+(x0+10+i*(tw/2))+'" cy="'+(ty+110)+'" r="8" fill="'+L[2]+'"/>'+tx(x0+28+i*(tw/2),ty+117,L[1]+" break-even "+(b==null?"not reachable":b===0?"from the first guest":b+" guests"),22,700,Z.fg)});
-  h+=tx(x0,ty+72,"0",20,500,Z.mut)+tx(x0+tw,ty+72,n+" guests",20,500,Z.mut,"end");
-  return'<svg viewBox="0 0 '+W+' '+H+'" class="ig-in" xmlns="http://www.w3.org/2000/svg">'+h+"</svg>"
+  S3.forEach(function(s){h+='<circle cx="'+X1(s.a)+'" cy="'+(ty+18)+'" r="14" fill="'+s.c+'" stroke="'+"var(--surface,#0b0b0b)"+'" stroke-width="4"/>'});
+  var cw=(W-52)/3;S3.forEach(function(s,i){var x=x0+i*cw;h+=rc(x,206,cw-14,100,22,ZC,'stroke="'+ZL+'" stroke-width="1.5"')+'<circle cx="'+(x+26)+'" cy="234" r="9" fill="'+s.c+'"/>'+tx(x+46,242,s.n+" \u00B7 "+s.a,24,700,ZF)+tx(x+20,288,ak(s.f.profit)+" K\u010D",34,900,s.f.profit<0?RED:GRN)});
+  [["org","Organizer","#a3e635"],["bar","Venue","#22d3ee"]].forEach(function(L,i){var b=beSplit(P,L[0]);if(b!=null)h+='<line x1="'+X1(b)+'" x2="'+X1(b)+'" y1="'+(ty+36)+'" y2="'+(ty+52)+'" stroke="'+L[2]+'" stroke-width="5" stroke-linecap="round"/>';h+='<circle cx="'+(x0+10+i*(tw/2))+'" cy="'+(ty+110)+'" r="8" fill="'+L[2]+'"/>'+tx(x0+28+i*(tw/2),ty+117,L[1]+" break-even "+(b==null?"not reachable":b===0?"from the first guest":b+" guests"),22,700,ZF)});
+  h+=tx(x0,ty+72,"0",24,600,ZM)+tx(x0+tw,ty+72,n+" guests",24,600,ZM,"end");
+  return'<svg viewBox="0 0 '+W+' '+H+'" class="ig-in be-in" xmlns="http://www.w3.org/2000/svg">'+h+"</svg>"
 }
 function readiness(){
   var t=tierRows(P),R=[["Ticket prices",t.length?t.filter(function(x){return x.p>0}).length/t.length:0],["Costs entered",Math.min(1,P.costs.length/12)],["Staff planned",P.staff.length?1:0],["Drink prices",["bp","cp","wp"].filter(function(k){return num(P.bar[k])}).length/3],["Run of show",P.run.length?1:0],["Lineup",(P.brand.lineup||"").trim()?1:0],["To-do list",ckList(P).filter(function(k){return P.ck[k.id]}).length/ckList(P).length],["Posts published",posts(P).filter(function(p){return P.posts[p.id]}).length/posts(P).length]];
@@ -9630,6 +9630,15 @@ html[data-theme] #pntEM .pm-sz.on,html[data-theme] #pntEM .pm-md.on,html[data-th
 html[data-theme] #pntEM .pm-hid.on,html[data-theme] #pntEM .pm-surp.on{background:color-mix(in srgb,var(--amber) 20%,var(--surface))!important;box-shadow:inset 0 0 0 1.5px var(--amber)!important;color:var(--amber-tx,var(--amber))!important;border-color:transparent!important}
 html[data-theme] #pntEM .pm-vk>button.on{background:color-mix(in srgb,var(--amber) 20%,var(--surface))!important;box-shadow:inset 0 0 0 1.5px var(--amber)!important;color:var(--amber-tx,var(--amber))!important}
 html[data-theme] #pntEM .pm-sl-b>button{color:var(--text)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 38%,transparent)!important}
+html[data-theme] #pntEM svg.be-in{background:none!important;box-shadow:none!important;filter:none!important;border-radius:0!important}
+html[data-theme] #pntEM .em-chips:has(>[data-algn]),html[data-theme] #pntEM .em-chips:has(>[data-artmode]){display:grid!important;width:100%;box-sizing:border-box;grid-template-columns:repeat(3,1fr);gap:4px!important;padding:4px!important;border-radius:999px;border:1px solid color-mix(in srgb,var(--line-strong,#3d3d3d) 70%,transparent);background:transparent}
+html[data-theme] #pntEM .em-chips>[data-algn],html[data-theme] #pntEM .em-chips>[data-artmode]{box-shadow:none!important;text-align:center!important;justify-content:center;white-space:normal!important;line-height:1.2!important;padding:12px 6px!important;min-height:44px}
+html[data-theme] #pntEM .em-chips>[data-algn].on,html[data-theme] #pntEM .em-chips>[data-artmode].on{box-shadow:inset 0 0 0 1.5px var(--amber)!important}
+html[data-theme] #pntEM .em-tabs{border-radius:32px!important}
+html[data-theme] #pntEM .em-menu{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html[data-theme] #pntEM.pmmenu .em-menu{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:12px 4px 6px!important;margin:10px 0 0!important;gap:10px!important;border-top:1px solid color-mix(in srgb,var(--line-strong,#3d3d3d) 70%,transparent)}
+html[data-theme] #pntEM .em-menu button:not(.on){border-radius:999px!important;background:transparent!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line-strong,#3d3d3d) 70%,transparent)!important;text-align:center!important;color:inherit!important;font-weight:700!important;padding:14px 12px!important}
+html[data-theme] #pntEM .em-menu button.on{border-radius:999px!important;text-align:center!important;font-weight:700!important;padding:14px 12px!important}
 </style>
 <script id="pnt-stg">/* Storage: free space, what is saved, and clear each item on its own. */
 (function(){
